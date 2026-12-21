@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee5ff">
+<title>For Shreyasi 💜</title>
+<style>
+:root{--ink:#443454;--lav:#eee5ff;--deep:#76559b;--rose:#f4d9ed;--white:#fffaff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(145deg,#f8f1ff,#e9dcff 55%,#fceafa);min-height:100vh;overflow-x:hidden}
+main{width:min(920px,92%);margin:auto;padding:28px 0 60px}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;position:relative}
+.glow{position:absolute;width:270px;height:270px;border-radius:50%;background:#fff8;filter:blur(35px);top:18%;left:50%;transform:translateX(-50%)}
+.hero-inner{position:relative;z-index:1;padding:28px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:600 11px Arial;color:#8969a7}
+h1{font-size:clamp(3rem,10vw,6.5rem);font-weight:normal;line-height:.98;margin:18px 0;color:#65447f}
+h1 span{display:block;font-style:italic;color:#a36eaa}
+.sub{font:15px/1.7 Arial;color:#765f83;max-width:520px;margin:22px auto}
+button{border:0;border-radius:999px;padding:14px 24px;background:#76559b;color:white;font:600 14px Arial;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 24px #76559b35;transition:.2s}
+button:hover{transform:translateY(-2px);background:#644484}
+section{margin:26px 0;padding:clamp(24px,5vw,48px);border:1px solid #fff9;border-radius:28px;background:#fff9;box-shadow:0 16px 50px #72538c12;backdrop-filter:blur(8px)}
+h2{font-size:clamp(1.8rem,5vw,2.7rem);font-weight:normal;color:#76559b;margin:0 0 14px}
+p{font:15px/1.85 Arial;color:#6c5a78}
+.center{text-align:center}
+.letter{display:none;white-space:pre-line;font-size:17px;line-height:1.9;color:#584565}
+.letter.show{display:block;animation:fade .8s ease}
+
+/* Clean Memory Photo Cards */
+.memories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.memory{
+  border:1px solid #e3d1f0;
+  border-radius:18px;
+  overflow:hidden;
+  background:#faf5ff;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.memory:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 24px #72538c1f;
+}
+.memory img{
+  width:100%;
+  height:270px;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+}
+
+.timeline{display:grid;gap:14px;margin-top:20px}
+.moment{padding:17px 20px;border-left:3px solid #c4a1d8;background:#faf5ff;border-radius:0 14px 14px 0}
+.moment strong{color:#805b99;font:600 13px Arial;letter-spacing:.06em}
+.moment p{margin:6px 0 0}
+.final{background:linear-gradient(135deg,#76559b,#a67bb0);color:white;text-align:center}
+.final h2,.final p{color:white}
+footer{text-align:center;padding:28px 10px;color:#8a719b;font:12px Arial}
+.heart{position:fixed;pointer-events:none;z-index:5;animation:float 4s linear forwards;font-size:18px}
+@keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:600px){
+  .memories{grid-template-columns:1fr}
+  .memory img{height:340px}
+  .hero{min-height:82vh}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="glow"></div>
+    <div class="hero-inner">
+      <div class="eyebrow">A little something made with love</div>
+      <h1>For Shreyasi<span>my Oochu 💜</span></h1>
+      <p class="sub">Even from miles away, I wanted to make a little place where you could feel how loved you are.</p>
+      <button onclick="document.getElementById('note').scrollIntoView({behavior:'smooth'})">Your surprise is waiting ↓</button>
+    </div>
+  </header>
+
+  <section class="center" id="note">
+    <div class="eyebrow">Open when you're ready</div>
+    <h2>A letter for my birthday girl</h2>
+    <p>There are a few things I never want you to forget…</p>
+    <button id="openLetter" onclick="openNote()">Open your letter 💌</button>
+    <div class="letter" id="letter">
+My Oochu, ❤️🥹
+
+I wish I could be there today, hold you close and see that beautiful smile of yours instead of wishing I could be beside you through a screen. 🫂💗
+
+We've come a long way since 2022, and honestly, if there's one thing I'd choose over and over again, it's you. 🥺💕 I know distance isn't easy, and I hate missing all those little moments with you, but no distance could ever change what you mean to me. 🌙✨
+
+I can't wait for the day when I won't have to wish I was beside you because I'll actually be there, annoying you, hugging you and celebrating every little thing with you. 🥹🫶🏻
+
+Until then, just remember that you've got someone who loves you endlessly. ❤️‍🩹♾️
+
+Happy birthday, Shreyasi, my favourite person, my Oochu. I love you more than words could ever explain. 💜🎀😘
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Our little universe</div>
+    <h2>Some memories, some day…</h2>
+    <p>A few of my favourite moments with you.</p>
+    <div class="memories">
+      <div class="memory">
+        <img src="IMG_20241011_205757.jpg" alt="Our first favourite picture">
+      </div>
+      <div class="memory">
+        <img src="IMG_20261109_102849.jpg" alt="A memory I replay">
+      </div>
+      <div class="memory">
+        <img src="IMG_20250930_231205.png" alt="Us, always">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Since 2022</div>
+    <h2>Our story isn't finished</h2>
+    <div class="timeline">
+      <div class="moment"><strong>THE BEGINNING</strong><p>2022 — The year our story began. Little did I know how special you would become.</p></div>
+      <div class="moment"><strong>EVERY LITTLE THING</strong><p>All the laughs, the talks, the silly moments and the memories that became ours.</p></div>
+      <div class="moment"><strong>STILL CHOOSING YOU</strong><p>Different places, same us. Here's to everything we haven't experienced yet.</p></div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="eyebrow" style="color:#f0dff8">One last thing, Oochu</div>
+    <h2>Distance is just a detail.</h2>
+    <p>You're loved in every mile, every timezone, every quiet moment and every tomorrow.</p>
+    <button style="background:#fff;color:#76559b" onclick="shower()">Send you a thousand little hearts 💜</button>
+  </section>
+  <footer>Made with love, just for Shreyasi · Always your Oochu's person 💜</footer>
+</main>
+<script>
+function openNote(){
+ const letter=document.getElementById('letter');
+ letter.classList.add('show');
+ document.getElementById('openLetter').textContent='Read it as many times as you want 💜';
+}
+function shower(){
+ for(let i=0;i<38;i++){
+  const el=document.createElement('div');el.className='heart';
+  el.textContent=['💜','♡','✨','💗'][Math.floor(Math.random()*4)];
+  el.style.left=Math.random()*100+'vw';el.style.bottom='-25px';
+  el.style.animationDelay=(Math.random()*1.5)+'s';
+  el.style.fontSize=(16+Math.random()*22)+'px';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),5500);
+ }
+}
+</script>
+</body>
+</html>
