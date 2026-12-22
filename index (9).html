@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee5ff">
+<title>For Shreyasi 💜</title>
+<style>
+:root{--ink:#443454;--lav:#eee5ff;--deep:#76559b;--rose:#f4d9ed;--white:#fffaff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(145deg,#f8f1ff,#e9dcff 55%,#fceafa);min-height:100vh;overflow-x:hidden}
+body.locked{overflow:hidden}
+main{width:min(920px,92%);margin:auto;padding:28px 0 90px}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;position:relative}
+.glow{position:absolute;width:270px;height:270px;border-radius:50%;background:#fff8;filter:blur(35px);top:18%;left:50%;transform:translateX(-50%)}
+.hero-inner{position:relative;z-index:1;padding:28px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:600 11px Arial;color:#8969a7}
+h1{font-size:clamp(3rem,10vw,6.5rem);font-weight:normal;line-height:.98;margin:18px 0;color:#65447f}
+h1 span{display:block;font-style:italic;color:#a36eaa}
+.sub{font:15px/1.7 Arial;color:#765f83;max-width:520px;margin:22px auto}
+button{border:0;border-radius:999px;padding:14px 24px;background:#76559b;color:white;font:600 14px Arial;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 24px #76559b35;transition:.2s}
+button:hover{transform:translateY(-2px);background:#644484}
+button.outline{background:transparent;color:#76559b;border:1.5px solid #c9aedf;box-shadow:none}
+button.outline:hover{background:#f5ecff;color:#5a3b7a}
+section{margin:26px 0;padding:clamp(24px,5vw,48px);border:1px solid #fff9;border-radius:28px;background:#fff9;box-shadow:0 16px 50px #72538c12;backdrop-filter:blur(8px)}
+h2{font-size:clamp(1.8rem,5vw,2.7rem);font-weight:normal;color:#76559b;margin:0 0 14px}
+p{font:15px/1.85 Arial;color:#6c5a78}
+.center{text-align:center}
+.letter{display:none;white-space:pre-line;font-size:17px;line-height:1.9;color:#584565}
+.letter.show{display:block;animation:fade .8s ease}
+
+/* Pop-up Birthday Cake Overlay */
+.cake-overlay{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:radial-gradient(circle at top,#fdf6ff,#e8d5ff 60%,#f7dcf0);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  transition:opacity .65s ease, visibility .65s ease;
+}
+.cake-overlay.hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.cake-card{
+  width:min(440px,94%);
+  background:rgba(255,250,255,.88);
+  border:1px solid #fff;
+  border-radius:32px;
+  padding:36px 26px 32px;
+  text-align:center;
+  box-shadow:0 24px 60px rgba(101,68,127,.22);
+  backdrop-filter:blur(12px);
+  animation:popIn .7s cubic-bezier(.22,1,.36,1);
+}
+@keyframes popIn{
+  from{opacity:0;transform:scale(.82) translateY(24px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+.cake-card h2{
+  font-size:clamp(1.7rem,5vw,2.2rem);
+  margin:10px 0 6px;
+}
+.cake-card p{
+  margin:0 0 14px;
+  font-size:14px;
+}
+.cake-stage{
+  margin:18px auto 12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.cake-wrap{
+  position:relative;
+  width:210px;
+  height:185px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+}
+.candles{
+  display:flex;
+  gap:22px;
+  margin-bottom:-2px;
+  z-index:3;
+}
+.candle{
+  position:relative;
+  width:12px;
+  height:42px;
+  border-radius:6px 6px 2px 2px;
+  background:repeating-linear-gradient(135deg,#fff,#fff 6px,#e6c8f7 6px,#e6c8f7 12px);
+  box-shadow:0 2px 6px rgba(118,85,155,.18);
+}
+.flame{
+  position:absolute;
+  top:-22px;
+  left:50%;
+  transform:translateX(-50%);
+  width:14px;
+  height:22px;
+  background:radial-gradient(ellipse at 50% 70%,#fff7c2 0%,#ffd166 45%,#ff8c42 90%);
+  border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+  box-shadow:0 0 16px rgba(255,180,70,.85), 0 0 28px rgba(255,140,66,.5);
+  animation:flicker 0.9s infinite alternate ease-in-out;
+  transition:opacity .4s ease, transform .4s ease;
+}
+.flame.out{
+  opacity:0;
+  transform:translateX(-50%) scale(0.2) translateY(-10px);
+  animation:none;
+}
+.smoke{
+  position:absolute;
+  top:-26px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:16px;
+  opacity:0;
+  pointer-events:none;
+}
+.smoke.puff{
+  animation:smokeRise 1.4s ease-out forwards;
+}
+@keyframes flicker{
+  0%{transform:translateX(-50%) scale(1) rotate(-3deg)}
+  50%{transform:translateX(-50%) scale(1.08,0.94) rotate(2deg)}
+  100%{transform:translateX(-50%) scale(0.95,1.06) rotate(-1deg)}
+}
+@keyframes smokeRise{
+  0%{opacity:.9;transform:translateX(-50%) translateY(0) scale(.8)}
+  100%{opacity:0;transform:translateX(-50%) translateY(-34px) scale(1.4)}
+}
+.cake-top{
+  width:140px;
+  height:48px;
+  border-radius:16px 16px 8px 8px;
+  background:linear-gradient(180deg,#f7def5,#e9c6f0);
+  position:relative;
+  z-index:2;
+  box-shadow:inset 0 -4px 0 rgba(163,110,170,.2);
+}
+.cake-top::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:18px;
+  border-radius:16px 16px 12px 12px;
+  background:#fffaff;
+  box-shadow:0 6px 0 -2px #fffaff, 18px 8px 0 -4px #fffaff, -18px 10px 0 -5px #fffaff;
+}
+.cake-bottom{
+  width:190px;
+  height:66px;
+  border-radius:18px 18px 14px 14px;
+  background:linear-gradient(180deg,#d8b4f0,#b98ed9);
+  position:relative;
+  z-index:1;
+  box-shadow:inset 0 -6px 0 rgba(101,68,127,.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  font-size:13px;
+}
+.cake-bottom::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:16px;
+  border-radius:18px 18px 10px 10px;
+  background:#f4d9ed;
+}
+.cake-plate{
+  width:225px;
+  height:14px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#ffffff,#e6daf2);
+  box-shadow:0 8px 20px rgba(114,83,140,.2);
+  margin-top:-2px;
+}
+.wish-msg{
+  min-height:24px;
+  margin-top:12px;
+  font:italic 15px Georgia,'Times New Roman',serif;
+  color:#76559b;
+}
+.cake-actions{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:10px;
+}
+
+/* Memory Photo Cards + Tap to Expand */
+.memories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.memory{
+  border:1px solid #e3d1f0;
+  border-radius:18px;
+  overflow:hidden;
+  background:#faf5ff;
+  cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.memory:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 24px #72538c1f;
+}
+.memory img{
+  width:100%;
+  height:270px;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+}
+.tap-hint{
+  font:12px Arial;
+  color:#9277a8;
+  margin-top:10px;
+  text-align:center;
+}
+
+/* Lightbox Overlay */
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(40,26,56,.86);
+  backdrop-filter:blur(6px);
+  display:none;
+  place-items:center;
+  z-index:100;
+  padding:20px;
+}
+.lightbox.open{
+  display:grid;
+  animation:fade .25s ease;
+}
+.lightbox img{
+  max-width:92vw;
+  max-height:82vh;
+  border-radius:18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);
+  object-fit:contain;
+}
+.lightbox-close{
+  position:absolute;
+  top:20px;
+  right:20px;
+  width:42px;
+  height:42px;
+  padding:0;
+  border-radius:50%;
+  background:#fff;
+  color:#65447f;
+  font-size:20px;
+  display:grid;
+  place-items:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+
+/* 6 Flip Cards (2x3 Grid) */
+.flip-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:22px;
+}
+.flip-card{
+  background:transparent;
+  height:165px;
+  perspective:1000px;
+  cursor:pointer;
+}
+.flip-inner{
+  position:relative;
+  width:100%;
+  height:100%;
+  text-align:center;
+  transition:transform .6s cubic-bezier(.25,.8,.25,1);
+  transform-style:preserve-3d;
+}
+.flip-card.flipped .flip-inner{
+  transform:rotateY(180deg);
+}
+.flip-front,.flip-back{
+  position:absolute;
+  inset:0;
+  border-radius:20px;
+  backface-visibility:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  border:1px solid #e3d1f0;
+}
+.flip-front{
+  background:linear-gradient(145deg,#faf5ff,#f0e4ff);
+  color:#65447f;
+}
+.flip-front span{
+  font-size:26px;
+  margin-bottom:8px;
+}
+.flip-front strong{
+  font:600 12px Arial;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.flip-back{
+  background:linear-gradient(145deg,#76559b,#9c72b8);
+  color:white;
+  transform:rotateY(180deg);
+  font:13.5px/1.55 Arial;
+  box-shadow:0 10px 24px #72538c25;
+}
+
+/* Mini Quiz ("How well do you remember us?") */
+.quiz-box{
+  max-width:600px;
+  margin:22px auto 0;
+  background:#faf5ff;
+  border:1px solid #e3d1f0;
+  border-radius:22px;
+  padding:24px;
+  text-align:center;
+}
+.quiz-progress{
+  font:600 11px Arial;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:#9277a8;
+  margin-bottom:10px;
+}
+.quiz-q{
+  font:20px/1.4 Georgia,'Times New Roman',serif;
+  color:#5f4378;
+  margin:0 0 18px;
+}
+.quiz-opts{
+  display:grid;
+  gap:10px;
+}
+.quiz-opt{
+  background:#fff;
+  color:#584565;
+  border:1.5px solid #e3d1f0;
+  border-radius:14px;
+  padding:13px 16px;
+  font:500 14px Arial;
+  box-shadow:none;
+  text-align:left;
+}
+.quiz-opt:hover{
+  background:#f4eaff;
+  transform:translateY(-1px);
+  border-color:#c6a4df;
+}
+.quiz-opt.correct{
+  background:#e9fbf0;
+  border-color:#4fb37a;
+  color:#1f6a40;
+}
+.quiz-opt.wrong{
+  background:#fff0f3;
+  border-color:#e07a90;
+  color:#8f2e44;
+}
+.quiz-feedback{
+  min-height:24px;
+  margin-top:14px;
+  font:italic 15px Georgia,'Times New Roman',serif;
+  color:#76559b;
+}
+
+/* Compliment Generator */
+.compliment-box{
+  max-width:580px;
+  margin:20px auto 22px;
+  padding:24px 22px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#faf5ff,#f3e8ff);
+  border:1px solid #e3d1f0;
+  font:italic 19px/1.55 Georgia,'Times New Roman',serif;
+  color:#5d3f77;
+  min-height:92px;
+  display:grid;
+  place-items:center;
+  transition:opacity .25s ease;
+}
+
+/* Love Coupons */
+.coupon-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-top:22px;
+}
+.coupon{
+  background:linear-gradient(135deg,#fffaff,#f7edff);
+  border:2px dashed #c9a7e0;
+  border-radius:20px;
+  padding:20px 18px;
+  text-align:center;
+  position:relative;
+  transition:transform .2s ease, opacity .2s ease;
+}
+.coupon:hover{
+  transform:translateY(-3px);
+}
+.coupon-emoji{
+  font-size:28px;
+  margin-bottom:6px;
+}
+.coupon h3{
+  font:normal 19px Georgia,'Times New Roman',serif;
+  color:#65447f;
+  margin:0 0 6px;
+}
+.coupon p{
+  font:13px/1.5 Arial;
+  color:#7b648e;
+  margin:0 0 14px;
+}
+.coupon button{
+  padding:9px 18px;
+  font-size:12px;
+}
+.coupon.redeemed{
+  background:#f4eef8;
+  border-color:#d7c6e4;
+  opacity:.78;
+}
+.coupon.redeemed button{
+  background:#a68fc0;
+  cursor:default;
+}
+
+/* Floating Teddy & Heart Hug Button */
+.hug-widget{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  z-index:40;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(255,250,255,.94);
+  border:1px solid #dec9ee;
+  backdrop-filter:blur(10px);
+  padding:8px 16px 8px 8px;
+  border-radius:999px;
+  box-shadow:0 10px 28px rgba(114,83,140,.22);
+  cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease;
+  animation:bob 3s ease-in-out infinite;
+}
+.hug-widget:hover{
+  transform:translateY(-3px) scale(1.03);
+  box-shadow:0 14px 32px rgba(114,83,140,.3);
+}
+.hug-icon{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#f4d9ed,#e6d3fa);
+  display:grid;
+  place-items:center;
+  font-size:22px;
+}
+.hug-text{
+  font:600 12px/1.25 Arial;
+  color:#5f4378;
+}
+.hug-text small{
+  display:block;
+  font:400 10px Arial;
+  color:#8f75a5;
+}
+@keyframes bob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
+
+.timeline{display:grid;gap:14px;margin-top:20px}
+.moment{padding:17px 20px;border-left:3px solid #c4a1d8;background:#faf5ff;border-radius:0 14px 14px 0}
+.moment strong{color:#805b99;font:600 13px Arial;letter-spacing:.06em}
+.moment p{margin:6px 0 0}
+.final{background:linear-gradient(135deg,#76559b,#a67bb0);color:white;text-align:center}
+.final h2,.final p{color:white}
+footer{text-align:center;padding:28px 10px;color:#8a719b;font:12px Arial}
+.heart{position:fixed;pointer-events:none;z-index:250;animation:float 3.8s linear forwards;font-size:20px}
+@keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:650px){
+  .memories,.flip-grid,.coupon-grid{grid-template-columns:1fr}
+  .memory img{height:340px}
+  .flip-card{height:140px}
+  .hero{min-height:82vh}
+}
+
+/* Animated Pixelated Boy Companion */
+.pixel-buddy{
+  position:fixed;
+  top:52%;
+  transform:translateY(-50%);
+  left:18px;
+  z-index:45;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  pointer-events:none;
+}
+.pixel-boy{
+  width:52px;
+  height:60px;
+  pointer-events:auto;
+  cursor:pointer;
+  filter:drop-shadow(0 6px 12px rgba(101,68,127,.22));
+  animation:pixelBob 2.2s ease-in-out infinite;
+  transition:transform .15s ease;
+}
+.pixel-boy:hover{
+  transform:scale(1.08);
+}
+.pixel-boy.hop{
+  animation:pixelHop .45s cubic-bezier(.22,1,.36,1);
+}
+@keyframes pixelBob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+@keyframes pixelHop{
+  0%{transform:translateY(0) scale(1)}
+  40%{transform:translateY(-14px) scale(1.06,.94)}
+  75%{transform:translateY(-2px) scale(.98,1.02)}
+  100%{transform:translateY(0) scale(1)}
+}
+.pixel-bubble{
+  max-width:225px;
+  background:#fffaff;
+  border:2px solid #b993d6;
+  border-radius:16px 16px 16px 6px;
+  padding:10px 14px;
+  font:600 12.5px/1.4 Arial;
+  color:#593d72;
+  box-shadow:0 10px 26px rgba(101,68,127,.18);
+  opacity:0;
+  transform:translateX(-6px) scale(.92);
+  transform-origin:center left;
+  transition:opacity .28s ease, transform .28s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;
+}
+.pixel-bubble.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+@media(max-width:650px){
+  .pixel-buddy{
+    top:58%;
+    transform:translateY(-50%);
+    bottom:auto;
+    left:10px;
+    gap:7px;
+  }
+  .pixel-boy{
+    width:44px;
+    height:52px;
+  }
+  .pixel-bubble{
+    max-width:170px;
+    font-size:11.5px;
+    padding:8px 11px;
+  }
+}
+
+
+/* 3-Step Birthday Gift Box Unwrap */
+.gift-stage{
+  margin:22px auto 12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.gift-box-btn{
+  position:relative;
+  width:150px;
+  height:140px;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  padding:0;
+  cursor:pointer;
+  transition:transform .2s ease;
+}
+.gift-box-btn:hover{transform:scale(1.05);background:transparent}
+.gift-box-btn.shake{
+  animation:giftShake .45s ease;
+}
+@keyframes giftShake{
+  0%,100%{transform:rotate(0deg)}
+  20%{transform:rotate(-10deg) scale(1.06)}
+  40%{transform:rotate(10deg) scale(1.08)}
+  60%{transform:rotate(-8deg) scale(1.05)}
+  80%{transform:rotate(8deg) scale(1.04)}
+}
+.gift-lid{
+  position:absolute;
+  top:22px;
+  left:10px;
+  width:130px;
+  height:34px;
+  border-radius:10px;
+  background:linear-gradient(180deg,#a980cc,#8a5fb0);
+  z-index:3;
+  box-shadow:0 6px 14px rgba(101,68,127,.22);
+  transition:transform .6s cubic-bezier(.22,1,.36,1), opacity .5s ease;
+}
+.gift-lid::before{
+  content:'';
+  position:absolute;
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  width:22px;
+  height:100%;
+  background:#f8dff2;
+}
+.gift-bow{
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:32px;
+  z-index:4;
+  transition:transform .5s ease, opacity .4s ease;
+}
+.gift-body{
+  position:absolute;
+  bottom:8px;
+  left:18px;
+  width:114px;
+  height:82px;
+  border-radius:8px 8px 14px 14px;
+  background:linear-gradient(180deg,#c59ce5,#9f74c4);
+  z-index:2;
+  box-shadow:0 12px 26px rgba(101,68,127,.24);
+}
+.gift-body::before{
+  content:'';
+  position:absolute;
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  width:22px;
+  height:100%;
+  background:#f8dff2;
+}
+.gift-box-btn.opened .gift-lid{
+  transform:translateY(-48px) rotate(-18deg);
+  opacity:0;
+}
+.gift-box-btn.opened .gift-bow{
+  transform:translateX(-50%) translateY(-60px) scale(0.5);
+  opacity:0;
+}
+.gift-box-btn.opened .gift-body{
+  transform:scale(.94);
+  opacity:.85;
+}
+.gift-status{
+  margin-top:10px;
+  font:600 13px Arial;
+  color:#76559b;
+}
+.gift-reveal{
+  display:none;
+  max-width:500px;
+  margin:18px auto 0;
+  padding:20px 22px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#faf5ff,#f5e6ff);
+  border:1.5px solid #dec2f0;
+  font:italic 16.5px/1.65 Georgia,'Times New Roman',serif;
+  color:#5b3d74;
+  animation:fade .6s ease;
+}
+.gift-reveal.show{display:block}
+
+/* Virtual Balloon Pop */
+.balloon-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:22px;
+  margin-top:26px;
+}
+.balloon-slot{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-width:105px;
+}
+.balloon{
+  width:68px;
+  height:84px;
+  border-radius:50% 50% 48% 48% / 44% 44% 56% 56%;
+  position:relative;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  box-shadow:inset -8px -10px 18px rgba(101,68,127,.18), 0 10px 20px rgba(114,83,140,.18);
+  animation:balloonFloat 3.4s ease-in-out infinite;
+  transition:transform .18s ease, opacity .25s ease;
+}
+.balloon::after{
+  content:'';
+  position:absolute;
+  bottom:-18px;
+  left:50%;
+  width:1.5px;
+  height:18px;
+  background:#b495cc;
+  transform:translateX(-50%);
+}
+.balloon:hover{transform:scale(1.09)}
+.balloon.b1{background:linear-gradient(145deg,#e9d5ff,#c084fc);animation-delay:0s}
+.balloon.b2{background:linear-gradient(145deg,#fce7f3,#f4a8d4);animation-delay:.4s}
+.balloon.b3{background:linear-gradient(145deg,#ddd6fe,#a78bfa);animation-delay:.8s}
+.balloon.b4{background:linear-gradient(145deg,#fae8ff,#e879f9);animation-delay:1.2s}
+.balloon.b5{background:linear-gradient(145deg,#ede9fe,#c4b5fd);animation-delay:1.6s}
+.balloon.popped{
+  transform:scale(1.45);
+  opacity:0;
+  pointer-events:none;
+  animation:none;
+}
+@keyframes balloonFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+.balloon-toast{
+  min-height:36px;
+  margin-top:22px;
+  padding:10px 18px;
+  border-radius:999px;
+  background:#faf5ff;
+  border:1px solid #e3d1f0;
+  display:inline-block;
+  font:italic 15px Georgia,'Times New Roman',serif;
+  color:#65447f;
+}
+
+/* Birthday Queen Mini Certificate */
+.certificate-wrap{
+  max-width:620px;
+  margin:22px auto 0;
+  padding:10px;
+  border-radius:26px;
+  background:linear-gradient(135deg,#e7d2fa,#f8dcf0,#dcc5f5);
+  box-shadow:0 16px 40px rgba(101,68,127,.16);
+}
+.certificate{
+  background:#fffaff;
+  border:2px dashed #b993d6;
+  border-radius:19px;
+  padding:30px 24px;
+  text-align:center;
+}
+.cert-crown{font-size:34px;margin-bottom:6px}
+.cert-label{
+  font:600 10.5px Arial;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:#9270ad;
+}
+.cert-title{
+  font:normal clamp(1.5rem,4.5vw,2.1rem) Georgia,'Times New Roman',serif;
+  color:#65447f;
+  margin:10px 0 8px;
+}
+.cert-name{
+  font:italic clamp(1.7rem,5vw,2.4rem) Georgia,'Times New Roman',serif;
+  color:#a36eaa;
+  margin:6px 0 12px;
+  border-bottom:1.5px solid #e7d4f4;
+  display:inline-block;
+  padding:0 18px 4px;
+}
+.cert-text{
+  font:14px/1.75 Arial;
+  color:#6c5a78;
+  max-width:460px;
+  margin:8px auto 20px;
+}
+.cert-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  border-top:1px solid #efe3f8;
+  padding-top:14px;
+  margin-top:8px;
+  font:12.5px Arial;
+  color:#7b648e;
+}
+.cert-sig{
+  font:italic 16px Georgia,'Times New Roman',serif;
+  color:#65447f;
+}
+@media(max-width:650px){
+  .cert-footer{flex-direction:column;align-items:center;text-align:center;gap:8px}
+}
+
+</style>
+</head>
+<body class="locked">
+
+<!-- Pop-up Birthday Cake Overlay -->
+<div class="cake-overlay" id="cakeOverlay">
+  <div class="cake-card">
+    <div class="eyebrow">Happy Birthday, Shreyasi</div>
+    <h2>Make a wish, my Sweetu 💜</h2>
+    <p>Close your eyes and blow out your candles first ✨</p>
+    <div class="cake-stage">
+      <div class="cake-wrap">
+        <div class="candles">
+          <div class="candle"><div class="flame"></div><div class="smoke">💨</div></div>
+          <div class="candle"><div class="flame"></div><div class="smoke">💨</div></div>
+          <div class="candle"><div class="flame"></div><div class="smoke">💨</div></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-bottom">💜 ✨ 💜</div>
+        <div class="cake-plate"></div>
+      </div>
+      <div class="wish-msg" id="wishMsg"></div>
+    </div>
+    <div class="cake-actions">
+      <button id="wishBtn" onclick="toggleCandles()">Make a wish & blow 🎂</button>
+      <button class="outline" onclick="enterSite()">Open your surprise ✨</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <header class="hero">
+    <div class="glow"></div>
+    <div class="hero-inner">
+      <div class="eyebrow">A little something made with love</div>
+      <h1>For Shreyasi<span>my Oochu 💜</span></h1>
+      <p class="sub">Even from miles away, I wanted to make a little place where you could feel how loved you are.</p>
+      <button onclick="document.getElementById('note').scrollIntoView({behavior:'smooth'})">Your surprise is waiting ↓</button>
+    </div>
+  </header>
+
+  <section class="center" id="note">
+    <div class="eyebrow">Open when you're ready</div>
+    <h2>A letter for my birthday girl</h2>
+    <p>There are a few things I never want you to forget…</p>
+    <button id="openLetter" onclick="openNote()">Open your letter 💌</button>
+    <div class="letter" id="letter">
+My Oochu, ❤️🥹
+
+I wish I could be there today, hold you close and see that beautiful smile of yours instead of wishing I could be beside you through a screen. 🫂💗
+
+We've come a long way since 2022, and honestly, if there's one thing I'd choose over and over again, it's you. 🥺💕 I know distance isn't easy, and I hate missing all those little moments with you, but no distance could ever change what you mean to me. 🌙✨
+
+I can't wait for the day when I won't have to wish I was beside you because I'll actually be there, annoying you, hugging you and celebrating every little thing with you. 🥹🫶🏻
+
+Until then, just remember that you've got someone who loves you endlessly. ❤️‍🩹♾️
+
+Happy birthday, Shreyasi, my favourite person, my Sweetu. I love you more than words could ever explain. 💜🎀😘
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Our little universe</div>
+    <h2>Some memories, some day…</h2>
+    <p>A few of my favourite moments with you.</p>
+    <div class="memories">
+      <div class="memory" onclick="openLightbox('IMG_20241011_205757.jpg')">
+        <img src="IMG_20241011_205757.jpg" alt="Our first favourite picture">
+      </div>
+      <div class="memory" onclick="openLightbox('IMG_20261222_120806.jpg')">
+        <img src="IMG_20261222_120806.jpg" alt="A memory I replay">
+      </div>
+      <div class="memory" onclick="openLightbox('IMG_20250930_231205.png')">
+        <img src="IMG_20250930_231205.png" alt="Us, always">
+      </div>
+    </div>
+    <div class="tap-hint">Tap any photo to view full screen ✨</div>
+  </section>
+
+  <!-- 6 Flip Cards (2x3 Grid) -->
+  <section>
+    <div class="eyebrow">Tap to flip</div>
+    <h2>6 reasons it's always you</h2>
+    <p>Tap each card to reveal a little note.</p>
+    <div class="flip-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><span>💜</span><strong>Reason 01</strong></div>
+          <div class="flip-back">Your smile somehow fixes even my worst days, even through a screen.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><span>✨</span><strong>Reason 02</strong></div>
+          <div class="flip-back">No matter how busy life gets, talking to you still feels like home.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><span>🌙</span><strong>Reason 03</strong></div>
+          <div class="flip-back">Since 2022, you've been my favourite person to annoy and adore.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><span>🫂</span><strong>Reason 04</strong></div>
+          <div class="flip-back">Even with miles between us, you're still the closest person to my heart.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><span>🎀</span><strong>Reason 05</strong></div>
+          <div class="flip-back">The way you laugh makes every silly joke I tell feel 10x better.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><span>♾️</span><strong>Reason 06</strong></div>
+          <div class="flip-back">If I had to do it all over again, I'd still pick my Sweetu every single time.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mini Quiz Section -->
+  <section class="center" id="quiz">
+    <div class="eyebrow">Quick game</div>
+    <h2>How well do you remember us?</h2>
+    <p>3 tiny questions just for fun — no pressure, birthday girl 😄</p>
+    <div class="quiz-box" id="quizBox">
+      <div class="quiz-progress" id="quizProgress">Question 1 of 3</div>
+      <div class="quiz-q" id="quizQuestion"></div>
+      <div class="quiz-opts" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+    </div>
+  </section>
+
+  <!-- Compliment Generator Section -->
+  <section class="center">
+    <div class="eyebrow">Whenever you forget</div>
+    <h2>Need a little reminder?</h2>
+    <p>Tap the button whenever you want to hear something true about yourself.</p>
+    <div class="compliment-box" id="complimentBox">
+      “You are literally the best part of my day, every single day.” 💜
+    </div>
+    <button onclick="newCompliment()">Give me another reminder ✨</button>
+  </section>
+
+  <!-- Love Coupons Section -->
+  <section class="center">
+    <div class="eyebrow">Screenshot & save</div>
+    <h2>Birthday Love Coupons</h2>
+    <p>Tap to redeem any voucher — valid forever, no expiry date 😌</p>
+    <div class="coupon-grid">
+      <div class="coupon">
+        <div class="coupon-emoji">🫂</div>
+        <h3>One Extra-Long Hug</h3>
+        <p>Redeemable the very next time we meet. No letting go early.</p>
+        <button onclick="redeemCoupon(this)">Redeem voucher</button>
+      </div>
+      <div class="coupon">
+        <div class="coupon-emoji">🎬</div>
+        <h3>Movie Night — Your Pick</h3>
+        <p>You choose the movie, the snacks, and I won't complain once.</p>
+        <button onclick="redeemCoupon(this)">Redeem voucher</button>
+      </div>
+      <div class="coupon">
+        <div class="coupon-emoji">🥺</div>
+        <h3>I Say Sorry First</h3>
+        <p>A free pass to win one tiny silly argument automatically.</p>
+        <button onclick="redeemCoupon(this)">Redeem voucher</button>
+      </div>
+      <div class="coupon">
+        <div class="coupon-emoji">💬</div>
+        <h3>Unlimited Late-Night Talks</h3>
+        <p>Even if I'm sleepy, I'll stay up and listen to everything you say.</p>
+        <button onclick="redeemCoupon(this)">Redeem voucher</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Since 2022</div>
+    <h2>Our story isn't finished</h2>
+    <div class="timeline">
+      <div class="moment"><strong>THE BEGINNING</strong><p>2022 — The year our story began. Little did I know how special you would become.</p></div>
+      <div class="moment"><strong>EVERY LITTLE THING</strong><p>All the laughs, the talks, the silly moments and the memories that became ours.</p></div>
+      <div class="moment"><strong>STILL CHOOSING YOU</strong><p>Different places, same us. Here's to everything we haven't experienced yet.</p></div>
+    </div>
+  </section>
+
+
+  <!-- 3-Step Birthday Gift Box Unwrap -->
+  <section class="center" id="gift">
+    <div class="eyebrow">Tap 3 times to unwrap</div>
+    <h2>A birthday gift just for you</h2>
+    <p>Go on, give it a shake and see what's inside 🎁</p>
+    <div class="gift-stage">
+      <button class="gift-box-btn" id="giftBoxBtn" onclick="unwrapGift()" aria-label="Birthday gift box">
+        <span class="gift-bow">🎀</span>
+        <span class="gift-lid"></span>
+        <span class="gift-body"></span>
+      </button>
+      <div class="gift-status" id="giftStatus">3 taps left to open!</div>
+      <div class="gift-reveal" id="giftReveal">
+        “My wish for you this year, Shreyasi, is endless laughter, peaceful days, every dream you secretly wish for coming true—and a whole lot more of us together without a screen in between. Happy Birthday, Sweetu! 💜✨”
+      </div>
+    </div>
+  </section>
+
+  <!-- Virtual Balloon Pop -->
+  <section class="center" id="balloons">
+    <div class="eyebrow">Birthday toasts</div>
+    <h2>Pop your birthday balloons 🎈</h2>
+    <p>Tap each balloon to reveal a little toast for your new year.</p>
+    <div class="balloon-grid">
+      <div class="balloon-slot"><div class="balloon b1" onclick="popBalloon(this, 'To your smile — my favourite view in the whole world 💜')">✨</div></div>
+      <div class="balloon-slot"><div class="balloon b2" onclick="popBalloon(this, 'To your laugh — the best sound on any bad day 🥹')">💗</div></div>
+      <div class="balloon-slot"><div class="balloon b3" onclick="popBalloon(this, 'To zero stress, soft days & plenty of good sleep 🌙')">⭐</div></div>
+      <div class="balloon-slot"><div class="balloon b4" onclick="popBalloon(this, 'To us — still going strong since 2022 ♾️')">🎀</div></div>
+      <div class="balloon-slot"><div class="balloon b5" onclick="popBalloon(this, 'To the happiest, brightest year of your life yet, Oochu! 🥂')">💜</div></div>
+    </div>
+    <div class="balloon-toast" id="balloonToast">Tap any balloon to pop it 🎈</div>
+  </section>
+
+  <!-- Birthday Queen Mini Certificate -->
+  <section class="center" id="certificate">
+    <div class="eyebrow">Screenshot & keep forever</div>
+    <h2>Official Birthday Award</h2>
+    <div class="certificate-wrap">
+      <div class="certificate">
+        <div class="cert-crown">👑</div>
+        <div class="cert-label">Certificate of Appreciation</div>
+        <div class="cert-title">Most Loved Birthday Girl of the Year</div>
+        <div class="cert-name">Shreyasi</div>
+        <p class="cert-text">
+          Awarded for brightening every day since 2022, surviving long-distance talks, and effortlessly being the most special person in my life. Valid forever with unlimited hugs included.
+        </p>
+        <div class="cert-footer">
+          <div><div class="cert-sig">December 2026</div><small>Date Awarded</small></div>
+          <div><div class="cert-sig">Yours, Ankit 💜</div><small>Signed with love</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="eyebrow" style="color:#f0dff8">One last thing, Sweetu</div>
+    <h2>Distance is just a detail.</h2>
+    <p>You're loved in every mile, every timezone, every quiet moment and every tomorrow.</p>
+    <button style="background:#fff;color:#76559b" onclick="shower()">Send you a thousand little hearts 💜</button>
+  </section>
+  <footer>Made with love, just for Shreyasi · Always your person 💜</footer>
+</main>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="Full screen memory">
+</div>
+
+<!-- Floating Teddy & Heart Widget -->
+<div class="hug-widget" onclick="sendHug()" role="button" aria-label="Tap for a hug">
+  <div class="hug-icon">🧸</div>
+  <div class="hug-text">
+    Send a hug
+    <small id="hugStatus">Tap the teddy 💜</small>
+  </div>
+</div>
+
+<script>
+// Pop-up Cake Overlay Logic
+let candlesLit = true;
+function toggleCandles(){
+  const flames = document.querySelectorAll('.flame');
+  const smokes = document.querySelectorAll('.smoke');
+  const btn = document.getElementById('wishBtn');
+  const msg = document.getElementById('wishMsg');
+  if(candlesLit){
+    flames.forEach(f => f.classList.add('out'));
+    smokes.forEach(s => { s.classList.remove('puff'); void s.offsetWidth; s.classList.add('puff'); });
+    btn.textContent = 'Relight the candles 🕯️';
+    msg.textContent = 'Yay! May all your wishes come true, my Sweetu 💜✨';
+    shower();
+    candlesLit = false;
+  } else {
+    flames.forEach(f => f.classList.remove('out'));
+    btn.textContent = 'Make a wish & blow 🎂';
+    msg.textContent = '';
+    candlesLit = true;
+  }
+}
+function enterSite(){
+  document.getElementById('cakeOverlay').classList.add('hidden');
+  document.body.classList.remove('locked');
+}
+
+// Expandable Letter
+function openNote(){
+  const letter=document.getElementById('letter');
+  letter.classList.add('show');
+  document.getElementById('openLetter').textContent='Read it as many times as you want 💜';
+}
+
+// Hearts Shower
+function shower(){
+  for(let i=0;i<38;i++){
+    const el=document.createElement('div');
+    el.className='heart';
+    el.textContent=['💜','♡','✨','💗'][Math.floor(Math.random()*4)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.bottom='-25px';
+    el.style.animationDelay=(Math.random()*1.5)+'s';
+    el.style.fontSize=(16+Math.random()*22)+'px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),5500);
+  }
+}
+
+// Teddy Hug Button
+function sendHug(){
+  const status=document.getElementById('hugStatus');
+  status.textContent='Big hug sent! 🫂';
+  setTimeout(()=>{status.textContent='Tap the teddy 💜';},2200);
+  for(let i=0;i<16;i++){
+    const el=document.createElement('div');
+    el.className='heart';
+    el.textContent=['🧸','💜','💗','🫂','✨'][Math.floor(Math.random()*5)];
+    el.style.left=(60+Math.random()*35)+'vw';
+    el.style.bottom='60px';
+    el.style.animationDelay=(Math.random()*0.4)+'s';
+    el.style.fontSize=(18+Math.random()*18)+'px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),4200);
+  }
+}
+
+// Lightbox
+function openLightbox(src){
+  const lb=document.getElementById('lightbox');
+  const img=document.getElementById('lightboxImg');
+  img.src=src;
+  lb.classList.add('open');
+}
+function closeLightbox(e){
+  if(e.target.id==='lightbox' || e.target.classList.contains('lightbox-close')){
+    document.getElementById('lightbox').classList.remove('open');
+  }
+}
+
+// Mini Quiz
+const quizData = [
+  {
+    q: "What year did our story begin?",
+    opts: ["2021", "2022", "2023"],
+    answer: 1,
+    right: "Yes! 2022 — the best year ever 💜",
+    wrong: "Close! It was 2022 — our year ✨"
+  },
+  {
+    q: "What is my all-time favourite nickname for you?",
+    opts: ["Shreyasi", "Oochu", "Birthday Girl"],
+    answer: 1,
+    right: "Always my Oochu 🥺💗",
+    wrong: "Cute guess, but it's forever Oochu (or Sweetu) 💜"
+  },
+  {
+    q: "How much do I love you?",
+    opts: ["A little bit", "To the moon", "More than words could ever explain"],
+    answer: 2,
+    right: "100% right! Endless love, always ♾️",
+    wrong: "Nope, way more than that — more than words could ever explain! 💜"
+  }
+];
+let quizIndex = 0;
+let quizScore = 0;
+let quizLocked = false;
+
+function renderQuiz(){
+  const box = document.getElementById('quizBox');
+  if(quizIndex >= quizData.length){
+    box.innerHTML = `
+      <div class="quiz-progress">All done!</div>
+      <div class="quiz-q">You scored ${quizScore} / ${quizData.length} 🎉</div>
+      <p style="margin:0 0 18px">Honestly, you already win my heart every single day anyway 💜</p>
+      <button onclick="resetQuiz()">Play again ↺</button>
+    `;
+    shower();
+    return;
+  }
+  const item = quizData[quizIndex];
+  document.getElementById('quizProgress').textContent = `Question ${quizIndex + 1} of ${quizData.length}`;
+  document.getElementById('quizQuestion').textContent = item.q;
+  document.getElementById('quizFeedback').textContent = '';
+  const optsEl = document.getElementById('quizOptions');
+  optsEl.innerHTML = '';
+  quizLocked = false;
+  item.opts.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = opt;
+    b.onclick = () => checkQuiz(b, i);
+    optsEl.appendChild(b);
+  });
+}
+function checkQuiz(btn, i){
+  if(quizLocked) return;
+  quizLocked = true;
+  const item = quizData[quizIndex];
+  const fb = document.getElementById('quizFeedback');
+  if(i === item.answer){
+    btn.classList.add('correct');
+    fb.textContent = item.right;
+    quizScore++;
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = item.wrong;
+  }
+  setTimeout(() => { quizIndex++; renderQuiz(); }, 1350);
+}
+function resetQuiz(){
+  quizIndex = 0;
+  quizScore = 0;
+  document.getElementById('quizBox').innerHTML = `
+    <div class="quiz-progress" id="quizProgress"></div>
+    <div class="quiz-q" id="quizQuestion"></div>
+    <div class="quiz-opts" id="quizOptions"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+  `;
+  renderQuiz();
+}
+renderQuiz();
+
+// Compliment Generator
+const compliments = [
+  "You are literally the best part of my day, every single day. 💜",
+  "No distance could ever make me stop smiling when your name pops up on my phone. 📱✨",
+  "You have the cutest laugh and I replay it in my head way too often. 🥺",
+  "I’m genuinely proud of you and everything you’re becoming, Sweetu. 🌙",
+  "Out of everyone in the world, I’d still choose to annoy you first. 😌",
+  "You make even the most boring days feel special just by being in them. 💗",
+  "Your smile is my favourite view—better than any place on earth. 🫶🏻",
+  "Thank you for being my safe place since 2022. ♾️",
+  "You deserve the softest, happiest, most magical birthday ever. 🎀"
+];
+let compIdx = 0;
+function newCompliment(){
+  compIdx = (compIdx + 1) % compliments.length;
+  const box = document.getElementById('complimentBox');
+  box.style.opacity = 0;
+  setTimeout(() => {
+    box.textContent = `“${compliments[compIdx]}”`;
+    box.style.opacity = 1;
+  }, 200);
+}
+
+// Love Coupons
+function redeemCoupon(btn){
+  const card = btn.closest('.coupon');
+  if(card.classList.contains('redeemed')) return;
+  card.classList.add('redeemed');
+  btn.textContent = 'Redeemed! Screenshot this 💜';
+  shower();
+}
+</script>
+
+<!-- Animated Pixelated Boy Companion -->
+<div class="pixel-buddy" id="pixelBuddy">
+  <svg class="pixel-boy" id="pixelBoy" onclick="pokeBoy()" viewBox="0 0 16 18" shape-rendering="crispEdges" role="button" aria-label="Little pixel boy">
+    <!-- Hair -->
+    <rect x="4" y="1" width="8" height="2" fill="#3a2845"/>
+    <rect x="3" y="2" width="10" height="3" fill="#3a2845"/>
+    <rect x="3" y="5" width="2" height="2" fill="#3a2845"/>
+    <!-- Face -->
+    <rect x="5" y="4" width="7" height="5" fill="#ffd8be"/>
+    <rect x="4" y="5" width="1" height="3" fill="#ffd8be"/>
+    <rect x="12" y="5" width="1" height="3" fill="#ffd8be"/>
+    <!-- Eyes & Blush -->
+    <rect x="6" y="6" width="1" height="1" fill="#2c1d36"/>
+    <rect x="10" y="6" width="1" height="1" fill="#2c1d36"/>
+    <rect x="5" y="7" width="1" height="1" fill="#f7a8b8"/>
+    <rect x="11" y="7" width="1" height="1" fill="#f7a8b8"/>
+    <!-- Smile -->
+    <rect x="7" y="8" width="3" height="1" fill="#c97388"/>
+    <!-- Hoodie (Lavender) -->
+    <rect x="4" y="9" width="8" height="5" fill="#8e68b3"/>
+    <rect x="3" y="10" width="1" height="4" fill="#76559b"/>
+    <rect x="12" y="10" width="1" height="4" fill="#76559b"/>
+    <!-- Little Heart on Hoodie -->
+    <rect x="7" y="11" width="2" height="1" fill="#f4d9ed"/>
+    <rect x="8" y="12" width="1" height="1" fill="#f4d9ed"/>
+    <!-- Hands -->
+    <rect x="3" y="13" width="1" height="1" fill="#ffd8be"/>
+    <rect x="12" y="13" width="1" height="1" fill="#ffd8be"/>
+    <!-- Pants -->
+    <rect x="5" y="14" width="6" height="2" fill="#4b3a5c"/>
+    <rect x="7" y="15" width="2" height="1" fill="#eee5ff"/>
+    <!-- Shoes -->
+    <rect x="4" y="16" width="3" height="1" fill="#2f2238"/>
+    <rect x="9" y="16" width="3" height="1" fill="#2f2238"/>
+  </svg>
+  <div class="pixel-bubble" id="pixelBubble"></div>
+</div>
+
+<script>
+
+// Animated Pixelated Boy Messages
+let bubbleTimer = null;
+function sayBoy(msg, duration = 3400){
+  const boy = document.getElementById('pixelBoy');
+  const bubble = document.getElementById('pixelBubble');
+  if(!boy || !bubble) return;
+  bubble.textContent = msg;
+  bubble.classList.add('show');
+  boy.classList.remove('hop');
+  void boy.offsetWidth;
+  boy.classList.add('hop');
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => {
+    bubble.classList.remove('show');
+  }, duration);
+}
+
+const boyPokes = [
+  "Hi Sweetu! Tap anything on the page 💜",
+  "Psst… he literally made this whole thing for you 🥺",
+  "I'm just a tiny pixel guy, but he loves you a lot 😌",
+  "Still waiting for my real-life hug too 🫂",
+  "Happy Birthday again, Oochu! ✨"
+];
+let pokeIdx = 0;
+function pokeBoy(){
+  sayBoy(boyPokes[pokeIdx]);
+  pokeIdx = (pokeIdx + 1) % boyPokes.length;
+}
+
+// Hook into section interactions
+document.addEventListener('DOMContentLoaded', () => {
+  // Flip cards (Reasons)
+  document.querySelectorAll('.flip-card').forEach(card => {
+    card.addEventListener('click', () => {
+      sayBoy("Reasons are infinity, but can't tell all 🙂‍↕️💜");
+    });
+  });
+
+  // Memory photos
+  document.querySelectorAll('.memory').forEach(mem => {
+    mem.addEventListener('click', () => {
+      sayBoy("Okay, you two are way too cute in this one 🥺📸");
+    });
+  });
+
+  // Timeline moments
+  document.querySelectorAll('.moment').forEach(m => {
+    m.addEventListener('click', () => {
+      sayBoy("And the best chapters haven't even happened yet 🌙✨");
+    });
+  });
+
+  // Hero button
+  const heroBtn = document.querySelector('.hero button');
+  if(heroBtn){
+    heroBtn.addEventListener('click', () => {
+      sayBoy("Here we go! Read carefully, birthday girl 💌");
+    });
+  }
+});
+
+// Wrap existing functions so the pixel boy reacts cleanly
+const _origOpenNote = openNote;
+openNote = function(){
+  _origOpenNote();
+  sayBoy("Careful, he got a little emotional writing this one 🥺💌", 4200);
+};
+
+const _origToggleCandles = toggleCandles;
+toggleCandles = function(){
+  _origToggleCandles();
+  if(!candlesLit){
+    sayBoy("Wish locked in! May it all come true ✨🎂", 3800);
+  } else {
+    sayBoy("Lit them back up! Make another wish 🕯️", 3000);
+  }
+};
+
+const _origEnterSite = enterSite;
+enterSite = function(){
+  _origEnterSite();
+  setTimeout(() => sayBoy("Welcome in, Oochu! Tap around to see what I say 💜", 4200), 450);
+};
+
+const _origNewCompliment = newCompliment;
+newCompliment = function(){
+  _origNewCompliment();
+  sayBoy("100% true facts, no arguments allowed 😌✨");
+};
+
+const _origRedeemCoupon = redeemCoupon;
+redeemCoupon = function(btn){
+  _origRedeemCoupon(btn);
+  sayBoy("Screenshot fast before he pretends he forgot 😂💜");
+};
+
+const _origSendHug = sendHug;
+sendHug = function(){
+  _origSendHug();
+  sayBoy("Sending the tightest virtual hug ever! 🫂");
+};
+
+const _origShower = shower;
+shower = function(){
+  _origShower();
+  sayBoy("So many hearts… still not enough for you ♾️💜");
+};
+
+
+// 3-Step Birthday Gift Box Unwrap
+let giftTaps = 0;
+function unwrapGift(){
+  const btn = document.getElementById('giftBoxBtn');
+  const status = document.getElementById('giftStatus');
+  const reveal = document.getElementById('giftReveal');
+  if(giftTaps >= 3) return;
+  giftTaps++;
+  btn.classList.remove('shake');
+  void btn.offsetWidth;
+  btn.classList.add('shake');
+  if(giftTaps === 1){
+    status.textContent = '2 taps left! Something is shaking… 👀';
+    sayBoy("Oooh shake it again! What could it be? 🎁");
+  } else if(giftTaps === 2){
+    status.textContent = '1 last tap! Ribbon is almost off 🎀';
+    sayBoy("Almost open!! One more tap, Sweetu ✨");
+  } else {
+    btn.classList.add('opened');
+    status.textContent = 'Opened! Happy Birthday! 🎉💜';
+    reveal.classList.add('show');
+    shower();
+    sayBoy("SURPRISE!! Best birthday girl ever 🎉💜", 4200);
+  }
+}
+
+// Virtual Balloon Pop
+let poppedCount = 0;
+function popBalloon(el, message){
+  if(el.classList.contains('popped')) return;
+  el.classList.add('popped');
+  poppedCount++;
+  const toast = document.getElementById('balloonToast');
+  toast.textContent = message;
+  if(poppedCount === 5){
+    setTimeout(() => {
+      toast.textContent = message + ' (All 5 popped! 🎊)';
+      shower();
+    }, 350);
+    sayBoy("You popped them all! Cheers to your new year 🥂💜", 4200);
+  } else {
+    sayBoy("Pop! Keep going, " + (5 - poppedCount) + " more left 🎈");
+  }
+}
+
+// Certificate reaction
+document.addEventListener('DOMContentLoaded', () => {
+  const cert = document.querySelector('.certificate');
+  if(cert){
+    cert.addEventListener('click', () => {
+      sayBoy("Frame this one! Official Birthday Queen 👑💜");
+    });
+  }
+});
+
+</script>
+</body>
+</html>
