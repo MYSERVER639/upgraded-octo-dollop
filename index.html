@@ -1251,11 +1251,14 @@ const quizData = [
     wrong: "Close! It was 2022 — our year ✨"
   },
   {
-    q: "What is my all-time favourite nickname for you?",
-    opts: ["Shreyasi", "Oochu", "Birthday Girl"],
-    answer: 1,
-    right: "Always my Oochu 🥺💗",
-    wrong: "Cute guess, but it's forever Oochu (or Sweetu) 💜"
+  {
+    q: "Which is my favourite name that I love to call you?",
+    opts: ["A) Oochu", "B) Sweetu", "C) Bhootni", "D) Shreyasi"],
+    answer: 3,
+    right: "Yes! Shreyasi — always my favourite name 💜",
+    wrong: "Haha, tricked you! It's actually Shreyasi 💜"
+  },
+  "
   },
   {
     q: "How much do I love you?",
@@ -1288,6 +1291,10 @@ function renderQuiz(){
   const optsEl = document.getElementById('quizOptions');
   optsEl.innerHTML = '';
   quizLocked = false;
+    if(quizIndex === 1){
+    sayBoy("ooohh it's a tricky one 🤔🧐", 3500);
+    }
+  
   item.opts.forEach((opt, i) => {
     const b = document.createElement('button');
     b.className = 'quiz-opt';
